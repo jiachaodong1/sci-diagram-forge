@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "description": "Controlled vocabulary for scidraw relations. Marker semantics are enforced by the renderer and verifier.",
+  "relation_types": {
+    "activates": {"directed": true, "sign": 1, "marker": "arrow", "label": "activation", "synonyms": ["activate", "promotes", "induces", "upregulates", "stimulates", "enhances", "increases", "促进", "激活", "上调", "增强", "诱导"]},
+    "inhibits": {"directed": true, "sign": -1, "marker": "bar", "label": "inhibition", "synonyms": ["inhibit", "represses", "suppresses", "downregulates", "blocks", "reduces", "decreases", "attenuates", "抑制", "下调", "阻遏", "减弱", "降低"]},
+    "binds": {"directed": false, "sign": null, "marker": "none", "label": "binding", "synonyms": ["bind", "interacts with", "associates with", "结合", "互作"]},
+    "modifies": {"directed": true, "sign": null, "marker": "arrow", "label": "modification", "synonyms": ["phosphorylates", "ubiquitinates", "acetylates", "methylates", "cleaves"]},
+    "transports": {"directed": true, "sign": null, "marker": "arrow", "label": "transport", "synonyms": ["transports", "translocates", "exports", "imports", "转运", "运输", "转移"]},
+    "converts": {"directed": true, "sign": null, "marker": "arrow", "label": "conversion", "synonyms": ["converts", "metabolizes", "转化", "代谢"]},
+    "upstream_of": {"directed": true, "sign": null, "marker": "arrow", "label": "upstream of", "synonyms": ["upstream of", "downstream of"]},
+    "required_for": {"directed": true, "sign": null, "marker": "arrow", "label": "required for", "synonyms": ["required for", "necessary for", "depends on", "依赖"]},
+    "contains": {"directed": true, "sign": null, "marker": "enclosure", "label": "containment", "synonyms": ["contains", "includes", "comprises", "包含", "包括", "组成"]},
+    "part_of": {"directed": true, "sign": null, "marker": "enclosure", "label": "part of", "synonyms": ["component of", "subunit of", "part of", "一部分", "组分", "亚基"]},
+    "regulates": {"directed": true, "sign": null, "marker": "arrow", "label": "regulation", "synonyms": ["regulates", "modulates", "调控", "调节"]},
+    "causes": {"directed": true, "sign": null, "marker": "arrow", "label": "causes", "synonyms": ["causes", "drives", "mediates", "导致", "引起"]},
+    "flow": {"directed": true, "sign": null, "marker": "arrow", "label": "flow", "synonyms": ["next", "then", "flow", "步骤"]},
+    "association": {"directed": false, "sign": null, "marker": "none", "label": "association", "synonyms": ["associated with", "correlates with"]}
+  },
+  "entity_types": ["gene", "protein", "cell", "process", "compartment", "condition", "drug", "metabolite", "organism", "tissue", "measurement", "entity", "complex", "timepoint", "stimulus"],
+  "semantic_rules": [
+    "Activation and inhibition are directed; the arrow head points to the downstream entity.",
+    "Binding is undirected unless the source explicitly states a direction.",
+    "Containment/part-of is a spatial or structural relation and must be drawn as an enclosure or group boundary, never as a parallel arrow.",
+    "A relation label must not contain a value that is absent from the source.",
+    "When both activation and inhibition are reported for the same ordered pair, the cases must have distinct conditions; otherwise mark the conflict and omit the edge."
+  ]
+}

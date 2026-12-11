@@ -1,0 +1,21 @@
+{
+  "case_id": "example-flowchart",
+  "title": "Example: protocol flowchart (synthetic)",
+  "task_type": "flowchart",
+  "materials": [
+    {
+      "path": "materials/source.txt",
+      "role": "example protocol text"
+    }
+  ],
+  "output_contract": {
+    "editable_source": {
+      "format": "json",
+      "required": true
+    },
+    "figure_svg": {
+      "format": "svg",
+      "required": true
+    }
+  }
+}

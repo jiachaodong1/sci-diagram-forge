@@ -1,0 +1,588 @@
+{
+ "schema": "scidraw.spec/1.0",
+ "case_id": "example-chart",
+ "created_at": "2026-12-11T13:23:00Z",
+ "figure": {
+  "width_pt": 510.24,
+  "height_pt": 239.09,
+  "width_mm": 180.0,
+  "height_mm": 84.35,
+  "margin_pt": 6.0,
+  "font_family": "DejaVu Sans",
+  "base_font_pt": 8.0,
+  "title": "Example: data-driven bar chart (synthetic)",
+  "caption": null,
+  "direction": "LR",
+  "palette": "okabe_ito",
+  "journal": null,
+  "stroke_pt": 0.9,
+  "min_font_pt": 6.5,
+  "color_mode": "RGB"
+ },
+ "panels": [
+  {
+   "id": "b",
+   "label": "b",
+   "title": null,
+   "x": 6.0,
+   "y": 21.8,
+   "w": 498.23622047244095,
+   "h": 202.2944881889764
+  }
+ ],
+ "nodes": [],
+ "edges": [],
+ "groups": [],
+ "enclosures": [],
+ "charts": [
+  {
+   "id": "C1",
+   "panel": "b",
+   "type": "bar",
+   "table": "T1",
+   "table_file": "materials/data.csv",
+   "x": 52.0,
+   "y": 46.8,
+   "w": 352.23622047244095,
+   "h": 143.2944881889764,
+   "plot": {
+    "x": 52.0,
+    "y": 46.8,
+    "w": 352.23622047244095,
+    "h": 143.2944881889764
+   },
+   "primitives": [
+    {
+     "kind": "line",
+     "x1": 52.0,
+     "y1": 190.08999999999997,
+     "x2": 404.23622047244095,
+     "y2": 190.08999999999997,
+     "stroke": "#e3e3e3",
+     "width": 0.4
+    },
+    {
+     "kind": "text",
+     "x": 49.0,
+     "y": 190.08999999999997,
+     "text": "0",
+     "size": 6.5,
+     "anchor": "end",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "middle"
+    },
+    {
+     "kind": "line",
+     "x1": 52.0,
+     "y1": 166.20999999999998,
+     "x2": 404.23622047244095,
+     "y2": 166.20999999999998,
+     "stroke": "#e3e3e3",
+     "width": 0.4
+    },
+    {
+     "kind": "text",
+     "x": 49.0,
+     "y": 166.20999999999998,
+     "text": "20",
+     "size": 6.5,
+     "anchor": "end",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "middle"
+    },
+    {
+     "kind": "line",
+     "x1": 52.0,
+     "y1": 142.32999999999998,
+     "x2": 404.23622047244095,
+     "y2": 142.32999999999998,
+     "stroke": "#e3e3e3",
+     "width": 0.4
+    },
+    {
+     "kind": "text",
+     "x": 49.0,
+     "y": 142.32999999999998,
+     "text": "40",
+     "size": 6.5,
+     "anchor": "end",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "middle"
+    },
+    {
+     "kind": "line",
+     "x1": 52.0,
+     "y1": 118.45,
+     "x2": 404.23622047244095,
+     "y2": 118.45,
+     "stroke": "#e3e3e3",
+     "width": 0.4
+    },
+    {
+     "kind": "text",
+     "x": 49.0,
+     "y": 118.45,
+     "text": "60",
+     "size": 6.5,
+     "anchor": "end",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "middle"
+    },
+    {
+     "kind": "line",
+     "x1": 52.0,
+     "y1": 94.56,
+     "x2": 404.23622047244095,
+     "y2": 94.56,
+     "stroke": "#e3e3e3",
+     "width": 0.4
+    },
+    {
+     "kind": "text",
+     "x": 49.0,
+     "y": 94.56,
+     "text": "80",
+     "size": 6.5,
+     "anchor": "end",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "middle"
+    },
+    {
+     "kind": "line",
+     "x1": 52.0,
+     "y1": 70.68,
+     "x2": 404.23622047244095,
+     "y2": 70.68,
+     "stroke": "#e3e3e3",
+     "width": 0.4
+    },
+    {
+     "kind": "text",
+     "x": 49.0,
+     "y": 70.68,
+     "text": "100",
+     "size": 6.5,
+     "anchor": "end",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "middle"
+    },
+    {
+     "kind": "line",
+     "x1": 52.0,
+     "y1": 46.8,
+     "x2": 404.23622047244095,
+     "y2": 46.8,
+     "stroke": "#e3e3e3",
+     "width": 0.4
+    },
+    {
+     "kind": "text",
+     "x": 49.0,
+     "y": 46.8,
+     "text": "120",
+     "size": 6.5,
+     "anchor": "end",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "middle"
+    },
+    {
+     "kind": "line",
+     "x1": 52.0,
+     "y1": 46.8,
+     "x2": 52.0,
+     "y2": 190.0944881889764,
+     "stroke": "#333333",
+     "width": 0.8
+    },
+    {
+     "kind": "line",
+     "x1": 52.0,
+     "y1": 190.0944881889764,
+     "x2": 404.23622047244095,
+     "y2": 190.0944881889764,
+     "stroke": "#333333",
+     "width": 0.8
+    },
+    {
+     "kind": "text",
+     "x": 110.71,
+     "y": 195.08999999999997,
+     "text": "Control",
+     "size": 6.5,
+     "anchor": "middle",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "middle"
+    },
+    {
+     "kind": "text",
+     "x": 228.12,
+     "y": 195.08999999999997,
+     "text": "Treatment",
+     "size": 6.5,
+     "anchor": "middle",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "middle"
+    },
+    {
+     "kind": "text",
+     "x": 345.53,
+     "y": 195.08999999999997,
+     "text": "Combination",
+     "size": 6.5,
+     "anchor": "middle",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "middle"
+    },
+    {
+     "kind": "text",
+     "x": 228.12,
+     "y": 212.08999999999997,
+     "text": "group",
+     "size": 7.0,
+     "anchor": "middle",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "middle"
+    },
+    {
+     "kind": "text",
+     "x": 22.0,
+     "y": 118.45,
+     "text": "tumor volume (mm3)",
+     "size": 7.0,
+     "anchor": "middle",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": -90,
+     "baseline": "middle"
+    },
+    {
+     "kind": "rect",
+     "x": 70.79,
+     "y": 46.8,
+     "w": 71.86,
+     "h": 143.29,
+     "fill": "#0072B2",
+     "stroke": "#0072B2",
+     "width": 0.5
+    },
+    {
+     "kind": "rect",
+     "x": 188.2,
+     "y": 96.94999999999999,
+     "w": 71.86,
+     "h": 93.14,
+     "fill": "#D55E00",
+     "stroke": "#D55E00",
+     "width": 0.5
+    },
+    {
+     "kind": "rect",
+     "x": 305.61,
+     "y": 141.14,
+     "w": 71.86,
+     "h": 48.96,
+     "fill": "#009E73",
+     "stroke": "#009E73",
+     "width": 0.5
+    },
+    {
+     "kind": "rect",
+     "x": 418.74,
+     "y": 101.2,
+     "w": 10,
+     "h": 6.5,
+     "fill": "#0072B2",
+     "stroke": "#0072B2",
+     "width": 0.6
+    },
+    {
+     "kind": "text",
+     "x": 432.24,
+     "y": 105.8,
+     "text": "Control",
+     "size": 7.0,
+     "anchor": "start",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "auto"
+    },
+    {
+     "kind": "rect",
+     "x": 418.74,
+     "y": 112.7,
+     "w": 10,
+     "h": 6.5,
+     "fill": "#D55E00",
+     "stroke": "#D55E00",
+     "width": 0.6
+    },
+    {
+     "kind": "text",
+     "x": 432.24,
+     "y": 117.3,
+     "text": "Treatment",
+     "size": 7.0,
+     "anchor": "start",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "auto"
+    },
+    {
+     "kind": "rect",
+     "x": 418.74,
+     "y": 124.2,
+     "w": 10,
+     "h": 6.5,
+     "fill": "#009E73",
+     "stroke": "#009E73",
+     "width": 0.6
+    },
+    {
+     "kind": "text",
+     "x": 432.24,
+     "y": 128.8,
+     "text": "Combination",
+     "size": 7.0,
+     "anchor": "start",
+     "weight": "normal",
+     "fill": "#111111",
+     "rotate": 0,
+     "baseline": "auto"
+    }
+   ],
+   "marks": [
+    {
+     "kind": "bar",
+     "series": "tumor_volume_mm3",
+     "category": "Control",
+     "row": 0,
+     "value": 120.0,
+     "x": 70.78593175853018,
+     "y": 46.8,
+     "w": 71.85618897637796,
+     "h": 143.2944881889764,
+     "fill": "#0072B2"
+    },
+    {
+     "kind": "bar",
+     "series": "tumor_volume_mm3",
+     "category": "Treatment",
+     "row": 1,
+     "value": 78.0,
+     "x": 188.19800524934382,
+     "y": 96.95307086614173,
+     "w": 71.85618897637796,
+     "h": 93.14141732283466,
+     "fill": "#D55E00"
+    },
+    {
+     "kind": "bar",
+     "series": "tumor_volume_mm3",
+     "category": "Combination",
+     "row": 2,
+     "value": 41.0,
+     "x": 305.61007874015746,
+     "y": 141.1355380577428,
+     "w": 71.85618897637796,
+     "h": 48.95895013123361,
+     "fill": "#009E73"
+    }
+   ],
+   "legend": {
+    "x": 418.23622047244095,
+    "y": 100.1972440944882,
+    "w": 88,
+    "h": 36.5,
+    "items": [
+     {
+      "label": "Control",
+      "color": "#0072B2",
+      "kind": "swatch",
+      "shape": "rect"
+     },
+     {
+      "label": "Treatment",
+      "color": "#D55E00",
+      "kind": "swatch",
+      "shape": "rect"
+     },
+     {
+      "label": "Combination",
+      "color": "#009E73",
+      "kind": "swatch",
+      "shape": "rect"
+     }
+    ],
+    "rows": [
+     [
+      [
+       {
+        "label": "Control",
+        "color": "#0072B2",
+        "kind": "swatch",
+        "shape": "rect"
+       },
+       41.296875
+      ]
+     ],
+     [
+      [
+       {
+        "label": "Treatment",
+        "color": "#D55E00",
+        "kind": "swatch",
+        "shape": "rect"
+       },
+       51.640625
+      ]
+     ],
+     [
+      [
+       {
+        "label": "Combination",
+        "color": "#009E73",
+        "kind": "swatch",
+        "shape": "rect"
+       },
+       60.5
+      ]
+     ]
+    ],
+    "font": 7.0
+   },
+   "legend_items": [
+    {
+     "label": "Control",
+     "color": "#0072B2",
+     "kind": "swatch",
+     "shape": "rect"
+    },
+    {
+     "label": "Treatment",
+     "color": "#D55E00",
+     "kind": "swatch",
+     "shape": "rect"
+    },
+    {
+     "label": "Combination",
+     "color": "#009E73",
+     "kind": "swatch",
+     "shape": "rect"
+    }
+   ],
+   "title": null,
+   "x_label": "group",
+   "y_label": "tumor volume (mm3)",
+   "x_unit": null,
+   "y_unit": "mm3",
+   "x_is_numeric": false,
+   "x_ticks": null,
+   "y_ticks": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100,
+    120
+   ],
+   "x_min": null,
+   "x_max": null,
+   "y_min": 0,
+   "y_max": 120,
+   "categories": [
+    "Control",
+    "Treatment",
+    "Combination"
+   ],
+   "series": [
+    {
+     "column": "tumor_volume_mm3",
+     "column_index": 1,
+     "name": "tumor_volume_mm3",
+     "label": "tumor volume",
+     "unit": "mm3",
+     "color": null
+    }
+   ],
+   "color_by": "category",
+   "palette_map": {
+    "Control": "#0072B2",
+    "Treatment": "#D55E00",
+    "Combination": "#009E73"
+   },
+   "data_source": [
+    {
+     "table": "T1",
+     "file": "materials/data.csv",
+     "verified": true,
+     "match": "table",
+     "quote": "Table T1",
+     "span": "S0001"
+    }
+   ],
+   "height": 185.2944881889764,
+   "axis_rotation": 0,
+   "error_columns": [],
+   "origin": [
+    6.0,
+    36.8
+   ]
+  }
+ ],
+ "legend": null,
+ "texts": [
+  {
+   "kind": "figure_title",
+   "x": 6.0,
+   "y": 6.0,
+   "lines": [
+    "Example: data-driven bar chart (synthetic)"
+   ],
+   "size": 10.0,
+   "weight": "bold"
+  }
+ ],
+ "excluded": [],
+ "layout_warnings": [],
+ "stats": {
+  "entities_drawn": 0,
+  "relations_drawn": 0,
+  "groups_drawn": 0,
+  "charts_drawn": 1,
+  "entities_excluded_unanchored": 0,
+  "relations_excluded_unanchored": 0,
+  "font_fallback": false,
+  "font_resolved": true
+ },
+ "provenance": {
+  "generated_by": "scidraw",
+  "plan_entities": 0,
+  "plan_relations": 0,
+  "source_spans_used": []
+ }
+}

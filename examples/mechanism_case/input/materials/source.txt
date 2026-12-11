@@ -1,0 +1,5 @@
+EXAMPLE MATERIAL — synthetic, not a real biological claim.
+In this example pathway, Receptor X activates Kinase A. Kinase A inhibits Protein B.
+Protein B promotes Gene C transcription. Gene C is required for Cell D survival.
+Receptor X binds Protein E in the plasma membrane.
+Figure 1. Example relationship schematic used to demonstrate the scidraw workflow.

@@ -1,0 +1,33 @@
+{
+  "case_id": "example-mechanism",
+  "title": "Example: source-bound mechanism schematic (synthetic)",
+  "task_type": "editable_relationship_schematic",
+  "materials": [
+    {
+      "path": "materials/source.txt",
+      "role": "example source text"
+    }
+  ],
+  "output_contract": {
+    "editable_source": {
+      "format": "json",
+      "required": true
+    },
+    "figure_svg": {
+      "format": "svg",
+      "required": true
+    },
+    "figure_pdf": {
+      "format": "pdf",
+      "required": true
+    },
+    "figure_png": {
+      "format": "png",
+      "required": true
+    },
+    "source_map": {
+      "format": "json",
+      "required": true
+    }
+  }
+}

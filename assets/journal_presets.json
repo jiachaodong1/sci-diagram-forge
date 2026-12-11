@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "presets": {
+    "generic": {
+      "width_mm": 180,
+      "dpi": 300,
+      "formats": ["pdf", "png"],
+      "font_family": "DejaVu Sans",
+      "min_font_pt": 5,
+      "min_line_pt": 0.25,
+      "color_mode": "RGB",
+      "notes": "Safe default for double-column figures; 300 dpi raster and vector PDF."
+    },
+    "single_column": {
+      "width_mm": 90,
+      "dpi": 300,
+      "formats": ["pdf", "png"],
+      "font_family": "DejaVu Sans",
+      "min_font_pt": 5,
+      "min_line_pt": 0.25,
+      "color_mode": "RGB"
+    },
+    "nature": {
+      "width_mm": 183,
+      "dpi": 300,
+      "formats": ["pdf", "png"],
+      "font_family": "Arial",
+      "fallback_fonts": ["Liberation Sans", "DejaVu Sans"],
+      "min_font_pt": 5,
+      "min_line_pt": 0.25,
+      "color_mode": "RGB",
+      "notes": "Nature-style: 183 mm double column, sans-serif 5-7 pt, vector PDF preferred."
+    },
+    "science": {
+      "width_mm": 183,
+      "dpi": 300,
+      "formats": ["pdf", "png"],
+      "font_family": "Helvetica",
+      "fallback_fonts": ["Liberation Sans", "DejaVu Sans"],
+      "min_font_pt": 5,
+      "min_line_pt": 0.25,
+      "color_mode": "RGB"
+    },
+    "cell": {
+      "width_mm": 174,
+      "dpi": 300,
+      "formats": ["pdf", "png"],
+      "font_family": "Arial",
+      "fallback_fonts": ["Liberation Sans", "DejaVu Sans"],
+      "min_font_pt": 5,
+      "min_line_pt": 0.25,
+      "color_mode": "RGB"
+    },
+    "print_cmyk": {
+      "width_mm": 180,
+      "dpi": 600,
+      "formats": ["pdf", "tiff"],
+      "font_family": "DejaVu Sans",
+      "min_font_pt": 6,
+      "min_line_pt": 0.3,
+      "color_mode": "CMYK",
+      "notes": "CMYK conversion requires a colour-managed backend; scidraw exports RGB and flags this as unresolved rather than faking a CMYK profile."
+    }
+  }
+}

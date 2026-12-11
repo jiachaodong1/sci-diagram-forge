@@ -1,0 +1,7 @@
+EXAMPLE PROTOCOL — synthetic, not a real experiment.
+Step 1: Collect Sample S and record the identifier.
+Step 2: Incubate Sample S at 37 °C for 30 min.
+Step 3: Add Reagent R to Sample S.
+Step 4: Measure Product P.
+If Product P is above the threshold, repeat Step 2.
+Step 5: Store Product P at -80 °C.

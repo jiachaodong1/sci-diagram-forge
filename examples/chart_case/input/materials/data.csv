@@ -1,0 +1,4 @@
+group,tumor_volume_mm3,mice
+Control,120,6
+Treatment,78,6
+Combination,41,6

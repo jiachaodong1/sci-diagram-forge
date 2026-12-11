@@ -1,0 +1,27 @@
+{
+  "okabe_ito": {
+    "source": "Okabe & Ito (2008), Color Universal Design, https://jfly.uni-koeln.de/color/",
+    "colorblind_safe": true,
+    "colors": ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#F0E442", "#000000"]
+  },
+  "tol_muted": {
+    "source": "Paul Tol, SRON technical note (muted qualitative scheme)",
+    "colorblind_safe": true,
+    "colors": ["#332288", "#88CCEE", "#44AA99", "#117733", "#999933", "#DDCC77", "#CC6677", "#882255", "#AA4499"]
+  },
+  "grayscale": {
+    "source": "project default for print-only workflows",
+    "colorblind_safe": true,
+    "colors": ["#222222", "#555555", "#777777", "#999999", "#bbbbbb", "#dddddd"]
+  },
+  "sequential_blue": {
+    "source": "ColorBrewer Blues (9-class), Brewer et al. 2013",
+    "colorblind_safe": true,
+    "colors": ["#f7fbff", "#deebf7", "#c6dbef", "#9ecae1", "#6baed6", "#4292c6", "#2171b5", "#08519c", "#08306b"]
+  },
+  "categorical_10": {
+    "source": "project default (Okabe-Ito extended with dark grey and brown)",
+    "colorblind_safe": true,
+    "colors": ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#8C564B", "#7F7F7F", "#B79F00", "#4C72B0"]
+  }
+}

@@ -1,0 +1,515 @@
+{
+ "schema": "scidraw.spec/1.0",
+ "case_id": "example-flowchart",
+ "created_at": "2026-12-11T13:22:53Z",
+ "figure": {
+  "width_pt": 510.24,
+  "height_pt": 310.26,
+  "width_mm": 180.0,
+  "height_mm": 109.45,
+  "margin_pt": 6.0,
+  "font_family": "DejaVu Sans",
+  "base_font_pt": 8.0,
+  "title": "Example: protocol flowchart (synthetic)",
+  "caption": null,
+  "direction": "TB",
+  "palette": "okabe_ito",
+  "journal": null,
+  "stroke_pt": 0.9,
+  "min_font_pt": 6.5,
+  "color_mode": "RGB"
+ },
+ "panels": [
+  {
+   "id": "a",
+   "label": "a",
+   "title": null,
+   "x": 6.0,
+   "y": 21.8,
+   "w": 498.23622047244095,
+   "h": 245.96
+  }
+ ],
+ "nodes": [
+  {
+   "id": "E1",
+   "entity": "E1",
+   "label": "Collect Sample S and record the identifier",
+   "type": "process",
+   "lines": [
+    "Collect Sample S",
+    "and record the",
+    "identifier"
+   ],
+   "font_pt": 8.0,
+   "w": 77.5625,
+   "h": 37.92,
+   "fill": "#d1e5f1",
+   "stroke": "#0072B2",
+   "text": "#111111",
+   "shape": "round",
+   "source_refs": [
+    {
+     "span": "S0002",
+     "file": "materials/source.txt",
+     "locator": "para2:s1",
+     "quote": "Step 1: Collect Sample S and record the identifier.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ],
+   "panel": "a",
+   "x": 212.33686023622047,
+   "y": 36.8
+  },
+  {
+   "id": "E2",
+   "entity": "E2",
+   "label": "Incubate Sample S at 37 °C for 30 min",
+   "type": "process",
+   "lines": [
+    "Incubate Sample S",
+    "at 37 °C for 30 min"
+   ],
+   "font_pt": 8.0,
+   "w": 86.84375,
+   "h": 27.68,
+   "fill": "#d1e5f1",
+   "stroke": "#0072B2",
+   "text": "#111111",
+   "shape": "round",
+   "source_refs": [
+    {
+     "span": "S0003",
+     "file": "materials/source.txt",
+     "locator": "para3:s1",
+     "quote": "Step 2: Incubate Sample S at 37 °C for 30 min.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ],
+   "panel": "a",
+   "x": 207.69623523622047,
+   "y": 96.72
+  },
+  {
+   "id": "E3",
+   "entity": "E3",
+   "label": "Add Reagent R to Sample S",
+   "type": "process",
+   "lines": [
+    "Add Reagent R to",
+    "Sample S"
+   ],
+   "font_pt": 8.0,
+   "w": 79.96875,
+   "h": 27.68,
+   "fill": "#d1e5f1",
+   "stroke": "#0072B2",
+   "text": "#111111",
+   "shape": "round",
+   "source_refs": [
+    {
+     "span": "S0004",
+     "file": "materials/source.txt",
+     "locator": "para4:s1",
+     "quote": "Step 3: Add Reagent R to Sample S.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ],
+   "panel": "a",
+   "x": 211.13373523622047,
+   "y": 146.39999999999998
+  },
+  {
+   "id": "E4",
+   "entity": "E4",
+   "label": "Measure Product P",
+   "type": "process",
+   "lines": [
+    "Measure Product P"
+   ],
+   "font_pt": 8.0,
+   "w": 84.359375,
+   "h": 20.0,
+   "fill": "#d1e5f1",
+   "stroke": "#0072B2",
+   "text": "#111111",
+   "shape": "round",
+   "source_refs": [
+    {
+     "span": "S0005",
+     "file": "materials/source.txt",
+     "locator": "para5:s1",
+     "quote": "Step 4: Measure Product P.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ],
+   "panel": "a",
+   "x": 208.93842273622047,
+   "y": 196.07999999999998
+  },
+  {
+   "id": "E5",
+   "entity": "E5",
+   "label": "Store Product P at -80 °C",
+   "type": "process",
+   "lines": [
+    "Store Product P at",
+    "-80 °C"
+   ],
+   "font_pt": 8.0,
+   "w": 82.078125,
+   "h": 27.68,
+   "fill": "#d1e5f1",
+   "stroke": "#0072B2",
+   "text": "#111111",
+   "shape": "round",
+   "source_refs": [
+    {
+     "span": "S0007",
+     "file": "materials/source.txt",
+     "locator": "para7:s1",
+     "quote": "Step 5: Store Product P at -80 °C.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ],
+   "panel": "a",
+   "x": 210.07904773622047,
+   "y": 238.07999999999998
+  }
+ ],
+ "edges": [
+  {
+   "id": "R1",
+   "relation": "R1",
+   "from": "E1",
+   "to": "E2",
+   "type": "flow",
+   "sign": null,
+   "directed": true,
+   "marker": "arrow",
+   "marker_end": "arrow",
+   "path": [
+    [
+     "M",
+     251.11623523622046,
+     74.72
+    ],
+    [
+     "L",
+     251.11623523622046,
+     85.72
+    ],
+    [
+     "L",
+     236.64623523622046,
+     85.72
+    ],
+    [
+     "L",
+     236.64623523622046,
+     96.72
+    ]
+   ],
+   "dashed": false,
+   "label": null,
+   "label_x": null,
+   "label_y": null,
+   "label_font": 6.5,
+   "source_refs": [
+    {
+     "span": "S0003",
+     "file": "materials/source.txt",
+     "locator": "para3:s1",
+     "quote": "Step 2: Incubate Sample S at 37 °C for 30 min.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true,
+     "both_endpoints": false
+    }
+   ],
+   "both_endpoints": false
+  },
+  {
+   "id": "R2",
+   "relation": "R2",
+   "from": "E2",
+   "to": "E3",
+   "type": "flow",
+   "sign": null,
+   "directed": true,
+   "marker": "arrow",
+   "marker_end": "arrow",
+   "path": [
+    [
+     "M",
+     251.11623523622046,
+     124.39999999999999
+    ],
+    [
+     "L",
+     251.11623523622046,
+     146.39999999999998
+    ]
+   ],
+   "dashed": false,
+   "label": null,
+   "label_x": null,
+   "label_y": null,
+   "label_font": 6.5,
+   "source_refs": [
+    {
+     "span": "S0004",
+     "file": "materials/source.txt",
+     "locator": "para4:s1",
+     "quote": "Step 3: Add Reagent R to Sample S.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true,
+     "both_endpoints": false
+    }
+   ],
+   "both_endpoints": false
+  },
+  {
+   "id": "R3",
+   "relation": "R3",
+   "from": "E3",
+   "to": "E4",
+   "type": "flow",
+   "sign": null,
+   "directed": true,
+   "marker": "arrow",
+   "marker_end": "arrow",
+   "path": [
+    [
+     "M",
+     251.11623523622046,
+     174.07999999999998
+    ],
+    [
+     "L",
+     251.11623523622046,
+     196.07999999999998
+    ]
+   ],
+   "dashed": false,
+   "label": null,
+   "label_x": null,
+   "label_y": null,
+   "label_font": 6.5,
+   "source_refs": [
+    {
+     "span": "S0005",
+     "file": "materials/source.txt",
+     "locator": "para5:s1",
+     "quote": "Step 4: Measure Product P.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true,
+     "both_endpoints": false
+    }
+   ],
+   "both_endpoints": false
+  },
+  {
+   "id": "R4",
+   "relation": "R4",
+   "from": "E4",
+   "to": "E5",
+   "type": "flow",
+   "sign": null,
+   "directed": true,
+   "marker": "arrow",
+   "marker_end": "arrow",
+   "path": [
+    [
+     "M",
+     237.05623523622046,
+     216.07999999999998
+    ],
+    [
+     "L",
+     237.05623523622046,
+     227.07999999999998
+    ],
+    [
+     "L",
+     251.11623523622046,
+     227.07999999999998
+    ],
+    [
+     "L",
+     251.11623523622046,
+     238.07999999999998
+    ]
+   ],
+   "dashed": false,
+   "label": null,
+   "label_x": null,
+   "label_y": null,
+   "label_font": 6.5,
+   "source_refs": [
+    {
+     "span": "S0007",
+     "file": "materials/source.txt",
+     "locator": "para7:s1",
+     "quote": "Step 5: Store Product P at -80 °C.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true,
+     "both_endpoints": false
+    }
+   ],
+   "both_endpoints": false
+  },
+  {
+   "id": "R5",
+   "relation": "R5",
+   "from": "E4",
+   "to": "E2",
+   "type": "flow",
+   "sign": null,
+   "directed": true,
+   "marker": "arrow",
+   "marker_end": "arrow",
+   "path": [
+    [
+     "M",
+     293.29623523622047,
+     206.07999999999998
+    ],
+    [
+     "L",
+     302.5362352362205,
+     206.07999999999998
+    ],
+    [
+     "L",
+     302.5362352362205,
+     110.56
+    ],
+    [
+     "L",
+     294.5362352362205,
+     110.56
+    ]
+   ],
+   "dashed": true,
+   "label": null,
+   "label_x": null,
+   "label_y": null,
+   "label_font": 6.5,
+   "source_refs": [
+    {
+     "span": "S0006",
+     "file": "materials/source.txt",
+     "locator": "para6:s1",
+     "quote": "If Product P is above the threshold, repeat Step 2.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true,
+     "both_endpoints": false
+    }
+   ],
+   "both_endpoints": false
+  }
+ ],
+ "groups": [],
+ "enclosures": [],
+ "charts": [],
+ "legend": {
+  "x": 6.0,
+  "y": 276.76,
+  "w": 498.23622047244095,
+  "h": 23.5,
+  "columns": [
+   {
+    "title": "Entity type",
+    "x": 0,
+    "y": 0,
+    "w": 219.223937007874,
+    "rows": [
+     [
+      [
+       {
+        "label": "process",
+        "fill": "#d1e5f1",
+        "stroke": "#0072B2",
+        "kind": "swatch",
+        "shape": "round"
+       },
+       42.875
+      ]
+     ]
+    ]
+   },
+   {
+    "title": "Relation",
+    "x": 239.15338582677165,
+    "y": 0,
+    "w": 259.0828346456693,
+    "rows": [
+     [
+      [
+       {
+        "label": "flow",
+        "kind": "glyph",
+        "glyph": "arrow",
+        "type": "flow"
+       },
+       40.40625
+      ]
+     ]
+    ]
+   }
+  ],
+  "font": 7.0
+ },
+ "texts": [
+  {
+   "kind": "figure_title",
+   "x": 6.0,
+   "y": 6.0,
+   "lines": [
+    "Example: protocol flowchart (synthetic)"
+   ],
+   "size": 10.0,
+   "weight": "bold"
+  }
+ ],
+ "excluded": [],
+ "layout_warnings": [],
+ "stats": {
+  "entities_drawn": 5,
+  "relations_drawn": 5,
+  "groups_drawn": 0,
+  "charts_drawn": 0,
+  "entities_excluded_unanchored": 0,
+  "relations_excluded_unanchored": 0,
+  "font_fallback": false,
+  "font_resolved": true
+ },
+ "provenance": {
+  "generated_by": "scidraw",
+  "plan_entities": 5,
+  "plan_relations": 5,
+  "source_spans_used": [
+   "S0002",
+   "S0003",
+   "S0004",
+   "S0005",
+   "S0006",
+   "S0007"
+  ]
+ }
+}

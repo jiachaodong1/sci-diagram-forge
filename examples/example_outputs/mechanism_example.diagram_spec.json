@@ -1,0 +1,646 @@
+{
+ "schema": "scidraw.spec/1.0",
+ "case_id": "example-mechanism",
+ "created_at": "2026-12-11T13:22:52Z",
+ "figure": {
+  "width_pt": 510.24,
+  "height_pt": 151.3,
+  "width_mm": 180.0,
+  "height_mm": 53.38,
+  "margin_pt": 6.0,
+  "font_family": "DejaVu Sans",
+  "base_font_pt": 8.0,
+  "title": "Example: source-bound mechanism schematic (synthetic)",
+  "caption": null,
+  "direction": "LR",
+  "palette": "okabe_ito",
+  "journal": null,
+  "stroke_pt": 0.9,
+  "min_font_pt": 6.5,
+  "color_mode": "RGB"
+ },
+ "panels": [
+  {
+   "id": "a",
+   "label": "a",
+   "title": null,
+   "x": 6.0,
+   "y": 21.8,
+   "w": 498.23622047244095,
+   "h": 87.0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "E1",
+   "entity": "E1",
+   "label": "Receptor X",
+   "type": "entity",
+   "lines": [
+    "Receptor X"
+   ],
+   "font_pt": 8.0,
+   "w": 53.890625,
+   "h": 20.0,
+   "fill": "#d1e5f1",
+   "stroke": "#0072B2",
+   "text": "#111111",
+   "shape": "round",
+   "source_refs": [
+    {
+     "span": "S0002",
+     "file": "materials/source.txt",
+     "locator": "para2:s1",
+     "quote": "In this example pathway, Receptor X activates Kinase A.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    },
+    {
+     "span": "S0006",
+     "file": "materials/source.txt",
+     "locator": "para4:s1",
+     "quote": "Receptor X binds Protein E in the plasma membrane.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ],
+   "panel": "a",
+   "x": 70.87592273622047,
+   "y": 86.8
+  },
+  {
+   "id": "E2",
+   "entity": "E2",
+   "label": "Kinase A",
+   "type": "protein",
+   "lines": [
+    "Kinase A"
+   ],
+   "font_pt": 8.0,
+   "w": 44.5625,
+   "h": 20.0,
+   "fill": "#f7e2d1",
+   "stroke": "#D55E00",
+   "text": "#111111",
+   "shape": "round",
+   "source_refs": [
+    {
+     "span": "S0002",
+     "file": "materials/source.txt",
+     "locator": "para2:s1",
+     "quote": "In this example pathway, Receptor X activates Kinase A.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    },
+    {
+     "span": "S0003",
+     "file": "materials/source.txt",
+     "locator": "para2:s2",
+     "quote": "Kinase A inhibits Protein B.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ],
+   "panel": "a",
+   "x": 154.76654773622047,
+   "y": 69.8
+  },
+  {
+   "id": "E3",
+   "entity": "E3",
+   "label": "Protein B",
+   "type": "protein",
+   "lines": [
+    "Protein B"
+   ],
+   "font_pt": 8.0,
+   "w": 46.09375,
+   "h": 20.0,
+   "fill": "#f7e2d1",
+   "stroke": "#D55E00",
+   "text": "#111111",
+   "shape": "round",
+   "source_refs": [
+    {
+     "span": "S0003",
+     "file": "materials/source.txt",
+     "locator": "para2:s2",
+     "quote": "Kinase A inhibits Protein B.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    },
+    {
+     "span": "S0004",
+     "file": "materials/source.txt",
+     "locator": "para3:s1",
+     "quote": "Protein B promotes Gene C transcription.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ],
+   "panel": "a",
+   "x": 229.32904773622047,
+   "y": 69.8
+  },
+  {
+   "id": "E4",
+   "entity": "E4",
+   "label": "Gene C",
+   "type": "entity",
+   "lines": [
+    "Gene C"
+   ],
+   "font_pt": 8.0,
+   "w": 39.265625,
+   "h": 20.0,
+   "fill": "#d1e5f1",
+   "stroke": "#0072B2",
+   "text": "#111111",
+   "shape": "round",
+   "source_refs": [
+    {
+     "span": "S0005",
+     "file": "materials/source.txt",
+     "locator": "para3:s2",
+     "quote": "Gene C is required for Cell D survival.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    },
+    {
+     "span": "S0004",
+     "file": "materials/source.txt",
+     "locator": "para3:s1",
+     "quote": "Protein B promotes Gene C transcription.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ],
+   "panel": "a",
+   "x": 305.42279773622045,
+   "y": 69.8
+  },
+  {
+   "id": "E5",
+   "entity": "E5",
+   "label": "Cell D survival",
+   "type": "process",
+   "lines": [
+    "Cell D survival"
+   ],
+   "font_pt": 8.0,
+   "w": 67.5625,
+   "h": 20.0,
+   "fill": "#d1ede5",
+   "stroke": "#009E73",
+   "text": "#111111",
+   "shape": "round",
+   "source_refs": [
+    {
+     "span": "S0005",
+     "file": "materials/source.txt",
+     "locator": "para3:s2",
+     "quote": "Gene C is required for Cell D survival.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ],
+   "panel": "a",
+   "x": 374.68842273622045,
+   "y": 69.8
+  },
+  {
+   "id": "E6",
+   "entity": "E6",
+   "label": "Protein E",
+   "type": "protein",
+   "lines": [
+    "Protein E"
+   ],
+   "font_pt": 8.0,
+   "w": 45.671875,
+   "h": 20.0,
+   "fill": "#f7e2d1",
+   "stroke": "#D55E00",
+   "text": "#111111",
+   "shape": "round",
+   "source_refs": [
+    {
+     "span": "S0006",
+     "file": "materials/source.txt",
+     "locator": "para4:s1",
+     "quote": "Receptor X binds Protein E in the plasma membrane.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ],
+   "panel": "a",
+   "x": 74.98529773622047,
+   "y": 52.8
+  }
+ ],
+ "edges": [
+  {
+   "id": "R1",
+   "relation": "R1",
+   "from": "E1",
+   "to": "E2",
+   "type": "activates",
+   "sign": 1,
+   "directed": true,
+   "marker": "arrow",
+   "marker_end": "arrow",
+   "path": [
+    [
+     "M",
+     124.76529773622048,
+     93.47
+    ],
+    [
+     "L",
+     139.76529773622048,
+     93.47
+    ],
+    [
+     "L",
+     139.76529773622048,
+     79.8
+    ],
+    [
+     "L",
+     154.76529773622048,
+     79.8
+    ]
+   ],
+   "dashed": false,
+   "label": null,
+   "label_x": null,
+   "label_y": null,
+   "label_font": 6.5,
+   "source_refs": [
+    {
+     "span": "S0002",
+     "file": "materials/source.txt",
+     "locator": "para2:s1",
+     "quote": "Receptor X activates Kinase A.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true,
+     "both_endpoints": true
+    }
+   ],
+   "both_endpoints": true
+  },
+  {
+   "id": "R2",
+   "relation": "R2",
+   "from": "E2",
+   "to": "E3",
+   "type": "inhibits",
+   "sign": -1,
+   "directed": true,
+   "marker": "bar",
+   "marker_end": "bar",
+   "path": [
+    [
+     "M",
+     199.32529773622048,
+     79.8
+    ],
+    [
+     "L",
+     229.32529773622048,
+     79.8
+    ]
+   ],
+   "dashed": false,
+   "label": null,
+   "label_x": null,
+   "label_y": null,
+   "label_font": 6.5,
+   "source_refs": [
+    {
+     "span": "S0003",
+     "file": "materials/source.txt",
+     "locator": "para2:s2",
+     "quote": "Kinase A inhibits Protein B.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true,
+     "both_endpoints": true
+    }
+   ],
+   "both_endpoints": true
+  },
+  {
+   "id": "R3",
+   "relation": "R3",
+   "from": "E3",
+   "to": "E4",
+   "type": "activates",
+   "sign": 1,
+   "directed": true,
+   "marker": "arrow",
+   "marker_end": "arrow",
+   "path": [
+    [
+     "M",
+     275.4252977362205,
+     79.8
+    ],
+    [
+     "L",
+     305.4252977362205,
+     79.8
+    ]
+   ],
+   "dashed": false,
+   "label": null,
+   "label_x": null,
+   "label_y": null,
+   "label_font": 6.5,
+   "source_refs": [
+    {
+     "span": "S0004",
+     "file": "materials/source.txt",
+     "locator": "para3:s1",
+     "quote": "Protein B promotes Gene C transcription.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true,
+     "both_endpoints": true
+    }
+   ],
+   "both_endpoints": true
+  },
+  {
+   "id": "R4",
+   "relation": "R4",
+   "from": "E4",
+   "to": "E5",
+   "type": "required_for",
+   "sign": null,
+   "directed": true,
+   "marker": "arrow",
+   "marker_end": "arrow",
+   "path": [
+    [
+     "M",
+     344.6852977362205,
+     79.8
+    ],
+    [
+     "L",
+     374.6852977362205,
+     79.8
+    ]
+   ],
+   "dashed": true,
+   "label": null,
+   "label_x": null,
+   "label_y": null,
+   "label_font": 6.5,
+   "source_refs": [
+    {
+     "span": "S0005",
+     "file": "materials/source.txt",
+     "locator": "para3:s2",
+     "quote": "Gene C is required for Cell D survival.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true,
+     "both_endpoints": true
+    }
+   ],
+   "both_endpoints": true
+  },
+  {
+   "id": "R5",
+   "relation": "R5",
+   "from": "E1",
+   "to": "E6",
+   "type": "binds",
+   "sign": null,
+   "directed": false,
+   "marker": "none",
+   "marker_end": "none",
+   "path": [
+    [
+     "M",
+     124.76529773622048,
+     100.13
+    ],
+    [
+     "L",
+     129.76529773622048,
+     100.13
+    ],
+    [
+     "L",
+     129.76529773622048,
+     43.8
+    ],
+    [
+     "L",
+     69.98529773622047,
+     43.8
+    ],
+    [
+     "L",
+     69.98529773622047,
+     62.8
+    ],
+    [
+     "L",
+     74.98529773622047,
+     62.8
+    ]
+   ],
+   "dashed": false,
+   "label": null,
+   "label_x": null,
+   "label_y": null,
+   "label_font": 6.5,
+   "source_refs": [
+    {
+     "span": "S0006",
+     "file": "materials/source.txt",
+     "locator": "para4:s1",
+     "quote": "Receptor X binds Protein E in the plasma membrane.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true,
+     "both_endpoints": true
+    }
+   ],
+   "both_endpoints": true
+  }
+ ],
+ "groups": [
+  {
+   "id": "G1",
+   "label": "Plasma Membrane",
+   "kind": "compartment",
+   "members": [
+    "E6"
+   ],
+   "x": 67.98529773622047,
+   "y": 36.8,
+   "w": 84.8125,
+   "h": 43.0,
+   "source_refs": [
+    {
+     "span": "S0006",
+     "file": "materials/source.txt",
+     "locator": "para4:s1",
+     "quote": "Receptor X binds Protein E in the plasma membrane.",
+     "match": "exact",
+     "ratio": 1.0,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "enclosures": [],
+ "charts": [],
+ "legend": {
+  "x": 6.0,
+  "y": 117.8,
+  "w": 498.23622047244095,
+  "h": 23.5,
+  "columns": [
+   {
+    "title": "Entity type",
+    "x": 0,
+    "y": 0,
+    "w": 219.223937007874,
+    "rows": [
+     [
+      [
+       {
+        "label": "entity",
+        "fill": "#d1e5f1",
+        "stroke": "#0072B2",
+        "kind": "swatch",
+        "shape": "round"
+       },
+       36.328125
+      ],
+      [
+       {
+        "label": "protein",
+        "fill": "#f7e2d1",
+        "stroke": "#D55E00",
+        "kind": "swatch",
+        "shape": "round"
+       },
+       40.875
+      ],
+      [
+       {
+        "label": "process",
+        "fill": "#d1ede5",
+        "stroke": "#009E73",
+        "kind": "swatch",
+        "shape": "round"
+       },
+       42.875
+      ]
+     ]
+    ]
+   },
+   {
+    "title": "Relation",
+    "x": 239.15338582677165,
+    "y": 0,
+    "w": 259.0828346456693,
+    "rows": [
+     [
+      [
+       {
+        "label": "activation",
+        "kind": "glyph",
+        "glyph": "arrow",
+        "type": "activates"
+       },
+       60.671875
+      ],
+      [
+       {
+        "label": "inhibition",
+        "kind": "glyph",
+        "glyph": "bar",
+        "type": "inhibits"
+       },
+       58.53125
+      ],
+      [
+       {
+        "label": "required for",
+        "kind": "glyph",
+        "glyph": "arrow",
+        "type": "required_for"
+       },
+       67.15625
+      ],
+      [
+       {
+        "label": "binding",
+        "kind": "glyph",
+        "glyph": "none",
+        "type": "binds"
+       },
+       52.0625
+      ]
+     ]
+    ]
+   }
+  ],
+  "font": 7.0
+ },
+ "texts": [
+  {
+   "kind": "figure_title",
+   "x": 6.0,
+   "y": 6.0,
+   "lines": [
+    "Example: source-bound mechanism schematic (synthetic)"
+   ],
+   "size": 10.0,
+   "weight": "bold"
+  }
+ ],
+ "excluded": [],
+ "layout_warnings": [],
+ "stats": {
+  "entities_drawn": 6,
+  "relations_drawn": 5,
+  "groups_drawn": 1,
+  "charts_drawn": 0,
+  "entities_excluded_unanchored": 0,
+  "relations_excluded_unanchored": 0,
+  "font_fallback": false,
+  "font_resolved": true
+ },
+ "provenance": {
+  "generated_by": "scidraw",
+  "plan_entities": 6,
+  "plan_relations": 5,
+  "source_spans_used": [
+   "S0002",
+   "S0003",
+   "S0004",
+   "S0005",
+   "S0006"
+  ]
+ }
+}

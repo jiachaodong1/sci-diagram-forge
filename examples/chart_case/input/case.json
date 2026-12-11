@@ -1,0 +1,25 @@
+{
+  "case_id": "example-chart",
+  "title": "Example: data-driven bar chart (synthetic)",
+  "task_type": "bar_chart",
+  "materials": [
+    {
+      "path": "materials/data.csv",
+      "role": "example data table"
+    }
+  ],
+  "output_contract": {
+    "editable_source": {
+      "format": "json",
+      "required": true
+    },
+    "figure_svg": {
+      "format": "svg",
+      "required": true
+    },
+    "figure_png": {
+      "format": "png",
+      "required": true
+    }
+  }
+}
