@@ -142,7 +142,7 @@
   {
    "id": "EXP-PDF",
    "status": "pass",
-   "detail": "PDF: NonexNone mm, 2 fonts (all embedded), 221 chars extractable, 0 raster images; problems=[]"
+   "detail": "PDF: 180.0x53.37 mm, 2 fonts (all embedded), 221 chars extractable, 0 raster images; problems=[]"
   },
   {
    "id": "EXP-PNG",

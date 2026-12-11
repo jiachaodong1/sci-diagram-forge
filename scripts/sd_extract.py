@@ -608,9 +608,13 @@ def bootstrap_plan(materials: dict) -> dict:
     case = materials.get("case", {})
     task_md = materials.get("task_md", "")
     book = CandidateBook()
-    for span in materials.get("spans", []):
-        if span.get("kind") == "table":
-            continue
+    material_spans = [s for s in materials.get("spans", [])
+                      if s.get("kind") not in ("table", "task")]
+    used_task_text = False
+    if not material_spans:
+        material_spans = [s for s in materials.get("spans", []) if s.get("kind") == "task"]
+        used_task_text = bool(material_spans)
+    for span in material_spans:
         extract_from_span(span, book)
 
     entities, id_map = [], {}
@@ -797,6 +801,11 @@ def bootstrap_plan(materials: dict) -> dict:
                      "groups": len(groups), "charts": len(charts),
                      "spans": len(materials.get("spans", [])),
                      "tables": len(materials.get("tables", []))}
+    if used_task_text:
+        plan["uncertainty"].append({
+            "code": "TASK_TEXT_AS_SOURCE",
+            "message": "No material files yielded text; the workorder/task.md was used as the "
+                       "only text source. Confirm that its statements are the intended source."})
     if not entities and not charts:
         plan["curation"]["warnings"].append(
             "No entity/relation candidates were found. The agent must extract them manually "

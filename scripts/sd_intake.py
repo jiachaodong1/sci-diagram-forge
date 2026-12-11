@@ -8,6 +8,7 @@ figure must point at one of them.
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import re
@@ -772,6 +773,21 @@ def _case_constraints(case: dict) -> dict:
     return out
 
 
+def _iter_inline_texts(obj, parent_key=""):
+    """Yield plausible inline material strings from case.json."""
+    keys = {"content", "text", "body", "material_text", "source_text", "manuscript"}
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            kl = str(k).lower()
+            if kl in keys and isinstance(v, str) and len(v.strip()) >= 40:
+                yield k, v
+            else:
+                yield from _iter_inline_texts(v, kl)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _iter_inline_texts(v, parent_key)
+
+
 def run_intake(input_dir: str, out_dir: str, case_path: str | None = None) -> dict:
     input_dir = Path(input_dir).resolve()
     out = ensure_dir(out_dir)
@@ -885,6 +901,41 @@ def run_intake(input_dir: str, out_dir: str, case_path: str | None = None) -> di
                           "message": f"Could not parse {rel}: {exc}"})
         files.append(entry)
 
+    # Inline material embedded in case.json (no file path).
+    try:
+        inline_items = list(_iter_inline_texts(case))
+    except Exception:
+        inline_items = []
+    for idx, (_k, text) in enumerate(inline_items, 1):
+        rel = f"inline:case.json#{idx}"
+        doc = {"rel": rel, "kind": "inline_text", "text": text, "spans": [],
+               "parse_status": "ok"}
+        for pi, para in enumerate([x for x in re.split(r"\n\s*\n|\r\n\s*\r\n", text) if x.strip()], 1):
+            for si, sent in enumerate(split_sentences(para), 1):
+                sid = spans.add(rel, f"inline{idx}:para{pi}:s{si}", sent)
+                if sid:
+                    doc["spans"].append(sid)
+        documents.append(doc)
+        files.append({"rel": rel, "path": None, "kind": "inline", "role": "inline case material",
+                      "bytes": len(text.encode("utf-8")), "sha256": hashlib.sha256(
+                          text.encode("utf-8")).hexdigest(),
+                      "parse_status": "ok"})
+    # task.md is a workorder; keep its sentences citable but marked as instructions.
+    if task_md.strip():
+        doc = {"rel": "task.md", "kind": "task", "text": task_md, "spans": [],
+               "parse_status": "ok"}
+        for pi, para in enumerate([x for x in re.split(r"\n\s*\n|\r\n\s*\r\n", task_md)
+                                   if x.strip()], 1):
+            for si, sent in enumerate(split_sentences(para), 1):
+                sid = spans.add("task.md", f"task:para{pi}:s{si}", sent, kind="task")
+                if sid:
+                    doc["spans"].append(sid)
+        documents.append(doc)
+        files.append({"rel": "task.md", "path": str(task_md_path), "kind": "task",
+                      "role": "workorder (not primary scientific source)",
+                      "bytes": len(task_md.encode("utf-8")),
+                      "sha256": hashlib.sha256(task_md.encode("utf-8")).hexdigest(),
+                      "parse_status": "ok"})
     if not case and not task_md.strip():
         notes.append({"level": "error", "code": "NO_INPUT",
                       "message": "Neither case.json nor task.md provided readable content."})
