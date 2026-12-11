@@ -181,11 +181,17 @@ def build_result(work_dir, out_dir, spec, ledger, materials, exports, verificati
     json_dump(out / "entity_relations.json", ledger)
     json_dump(out / "diagram_spec.json", spec)
 
+    # The semantic source (plan.json) belongs in the deliverable alongside the
+    # geometry source and the SVG.
+    plan_src = Path(work_dir) / "plan.json"
+    if plan_src.exists():
+        shutil.copyfile(plan_src, out / "plan.json")
     artifacts = {
         "svg": str(out / "figure.svg"),
         "pdf": str(out / "figure.pdf"),
         "png": str(out / "figure.png"),
         "tiff": str(out / "figure.tiff"),
+        "plan": str(out / "plan.json"),
         "spec": str(out / "diagram_spec.json"),
         "ledger": str(out / "entity_relations.json"),
         "source_map": str(out / "source_map.json"),
@@ -235,10 +241,14 @@ def build_result(work_dir, out_dir, spec, ledger, materials, exports, verificati
         missing.append({"kind": "empty_figure",
                         "detail": "no entities or charts were drawn; inspect the source material and plan"})
 
+    figure_version = sha256_text(json.dumps(spec, ensure_ascii=False, sort_keys=True))[:16]
+    plan_version = sha256_text(json.dumps(ledger, ensure_ascii=False, sort_keys=True))[:16]
     result = {
         "schema": "scidraw.result/1.0",
         "case_id": ledger.get("case_id") or materials.get("identity", {}).get("case_id"),
         "status": status,
+        "figure_version": figure_version,
+        "plan_version": plan_version,
         "task_type": materials.get("identity", {}).get("task_type") or "editable_relationship_schematic",
         "generated_at": utcnow(),
         "artifacts": artifacts,
@@ -330,6 +340,8 @@ def build_result(work_dir, out_dir, spec, ledger, materials, exports, verificati
                        f"({verification.get('summary')})"},
         ],
         "version": {"scripts": result["runtime"]["scripts"],
+                    "figure": result.get("figure_version"),
+                    "plan": result.get("plan_version"),
                     "spec_schema": spec.get("schema"),
                     "result_schema": result.get("schema")},
         "human_confirmation": {
