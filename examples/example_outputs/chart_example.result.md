@@ -2,13 +2,14 @@
 
 **Status:** `success`  
 **Figure:** 180.0 × 84.35 mm  
-**Generated:** 2026-12-11T13:26:15Z
+**Generated:** 2026-12-11T13:29:41Z
 
 ## Deliverables
 
 - `examples/example_outputs/figure.svg`
 - `examples/example_outputs/figure.pdf`
 - `examples/example_outputs/figure.png`
+- `examples/example_outputs/plan.json`
 - `examples/example_outputs/diagram_spec.json`
 - `examples/example_outputs/entity_relations.json`
 - `examples/example_outputs/source_map.json`

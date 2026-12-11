@@ -77,6 +77,7 @@ BAD_ENTITY_SUBSTR = {"figure", "fig.", "table", "supplementary", "https", "doi",
                      "we ", "our ", "this study", "these data", "the data"}
 
 PHRASE = r"[A-Za-z0-9Α-Ωα-ωµμ°+\-‐/\. ]{2,70}"
+PHRASE_SUBJ = r"[A-Za-z0-9Α-Ωα-ωµμ°+\-‐/\. ]{2,70}?"
 PHRASE_CJK = r"[^。！？；，,]{2,40}"
 
 
@@ -104,9 +105,23 @@ def clean_phrase(p: str) -> str | None:
         return None
     if p.lower() in {"in vitro", "in vivo", "ex vivo", "et al"}:
         return None
-    # Trim clause tails that a greedy phrase may have captured.
+    # Truncate a greedy phrase at the next clause boundary or relation verb so
+    # that "TGF-beta activates SMAD3 and increases X" yields TGF-beta/SMAD3/X.
+    p = re.split(r"\s+(?:and|but|while|whereas)\s+(?=[A-Za-z0-9Α-Ωα-ωµμ])", p,
+                 maxsplit=1, flags=re.I)[0]
+    p = re.split(r"\s+(?:activates?|inhibits?|promotes?|induces?|upregulates?|"
+                 r"downregulates?|suppresses?|represses?|stimulates?|enhances?|"
+                 r"binds?|interacts?|targets?|requires?|contains?|includes?|"
+                 r"increases?|decreases?|reduces?|blocks?)\b", p,
+                 maxsplit=1, flags=re.I)[0]
+    # Trim clause tails and adverbs that a greedy phrase may have captured.
     p = re.split(r"\s+(?:which|that|while|whereas|when|after|before|during|thereby|"
                  r"and\s+then)\s+", p, maxsplit=1, flags=re.I)[0]
+    prev = None
+    while p != prev:
+        prev = p
+        p = re.sub(r"\s+(?:and|or|but|with|by|from|to|in|on|at|of|for|directly|"
+                   r"strongly|significantly|also|then|that|which)\s*$", "", p, flags=re.I).strip()
     p = norm_text(p).strip(" .")
     if not p or len(p) < 2:
         return None
@@ -201,22 +216,30 @@ EN_CONV = r"converts?|converted|metabolizes?|metabolized"
 
 PATTERNS = [
     # active: A activates B
-    (re.compile(rf"(?P<a>{PHRASE})\s+(?:directly\s+|strongly\s+)?(?P<v>{EN_ACT})\s+(?:the\s+)?(?P<b>{PHRASE})", re.I), "active", "activates"),
-    (re.compile(rf"(?P<a>{PHRASE})\s+(?:directly\s+|strongly\s+)?(?P<v>{EN_INH})\s+(?:the\s+)?(?P<b>{PHRASE})", re.I), "active", "inhibits"),
-    (re.compile(rf"(?P<a>{PHRASE})\s+(?P<v>{EN_BIND})\s+(?P<b>{PHRASE})", re.I), "active", "binds"),
-    (re.compile(rf"(?P<a>{PHRASE})\s+(?P<v>{EN_MOD})\s+(?P<b>{PHRASE})", re.I), "active", "modifies"),
-    (re.compile(rf"(?P<a>{PHRASE})\s+(?P<v>{EN_TRANS})\s+(?:to|into|across)\s+(?:the\s+)?(?P<b>{PHRASE})", re.I), "active", "transports"),
-    (re.compile(rf"(?P<a>{PHRASE})\s+(?P<v>{EN_CONV})\s+(?:in)?to\s+(?P<b>{PHRASE})", re.I), "active", "converts"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?:directly\s+|strongly\s+)?(?P<v>{EN_ACT})\s+(?:the\s+)?(?P<b>{PHRASE})", re.I), "active", "activates"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?:directly\s+|strongly\s+)?(?P<v>{EN_INH})\s+(?:the\s+)?(?P<b>{PHRASE})", re.I), "active", "inhibits"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?P<v>{EN_BIND})\s+(?P<b>{PHRASE})", re.I), "active", "binds"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?P<v>{EN_MOD})\s+(?P<b>{PHRASE})", re.I), "active", "modifies"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?P<v>{EN_TRANS})\s+(?:to|into|across)\s+(?:the\s+)?(?P<b>{PHRASE})", re.I), "active", "transports"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?P<v>{EN_CONV})\s+(?:in)?to\s+(?P<b>{PHRASE})", re.I), "active", "converts"),
     # passive: B is activated by A
     (re.compile(rf"(?P<b>{PHRASE})\s+(?:is|are|was|were)\s+(?:directly\s+|strongly\s+)?(?P<v>{EN_ACT})\s+by\s+(?P<a>{PHRASE})", re.I), "passive_act", "activates"),
     (re.compile(rf"(?P<b>{PHRASE})\s+(?:is|are|was|were)\s+(?:directly\s+)?(?P<v>{EN_INH})\s+by\s+(?P<a>{PHRASE})", re.I), "passive_inh", "inhibits"),
     # spatial / hierarchy
-    (re.compile(rf"(?P<a>{PHRASE})\s+(?:acts?|functions?|signals?)\s+upstream\s+of\s+(?P<b>{PHRASE})", re.I), "active", "upstream_of"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?:acts?|functions?|signals?)\s+upstream\s+of\s+(?P<b>{PHRASE})", re.I), "active", "upstream_of"),
     (re.compile(rf"(?P<b>{PHRASE})\s+(?:acts?|functions?|signals?|lies?)\s+downstream\s+of\s+(?P<a>{PHRASE})", re.I), "passive_act", "upstream_of"),
-    (re.compile(rf"(?P<a>{PHRASE})\s+(?:is|are)\s+(?:required|necessary|essential)\s+for\s+(?P<b>{PHRASE})", re.I), "active", "required_for"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?:is|are)\s+(?:required|necessary|essential)\s+for\s+(?P<b>{PHRASE})", re.I), "active", "required_for"),
     (re.compile(rf"(?P<b>{PHRASE})\s+(?:requires?|depends?\s+on)\s+(?P<a>{PHRASE})", re.I), "active", "required_for"),
-    (re.compile(rf"(?P<a>{PHRASE})\s+(?:contains?|includes?|comprises?)\s+(?P<b>{PHRASE})", re.I), "active", "contains"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?:contains?|includes?|comprises?)\s+(?P<b>{PHRASE})", re.I), "active", "contains"),
     (re.compile(rf"(?P<b>{PHRASE})\s+(?:is|are)\s+(?:a\s+|an\s+)?(?:component|subunit|part|member)\s+of\s+(?P<a>{PHRASE})", re.I), "passive_act", "part_of"),
+    # targeting / expression / association / localization
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?:directly\s+)?targets?\s+(?P<b>{PHRASE})", re.I), "active", "regulates"),
+    (re.compile(rf"(?P<b>{PHRASE})\s+(?:is|are)\s+(?:a\s+)?(?:direct\s+)?(?:downstream\s+)?target\s+of\s+(?P<a>{PHRASE})", re.I), "passive_act", "regulates"),
+    (re.compile(rf"(?P<b>{PHRASE})\s+(?:expression|transcription|levels?|activity|phosphorylation)\s+(?:is|are|was|were)\s+(?:significantly\s+|strongly\s+)?(?:increased|enhanced|induced|upregulated|elevated)\s+by\s+(?P<a>{PHRASE})", re.I), "passive_act", "activates"),
+    (re.compile(rf"(?P<b>{PHRASE})\s+(?:expression|transcription|levels?|activity|phosphorylation)\s+(?:is|are|was|were)\s+(?:significantly\s+|strongly\s+)?(?:decreased|reduced|inhibited|suppressed|downregulated|lowered)\s+by\s+(?P<a>{PHRASE})", re.I), "passive_inh", "inhibits"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?:is|are)\s+(?:directly\s+)?(?:associated|correlated)\s+with\s+(?P<b>{PHRASE})", re.I), "assoc", "association"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+and\s+(?P<b>{PHRASE})\s+(?:directly\s+)?interact", re.I), "active", "binds"),
+    (re.compile(rf"(?P<a>{PHRASE_SUBJ})\s+(?:localizes?|is\s+localized)\s+(?:to|in)\s+(?:the\s+)?(?P<b>{PHRASE})", re.I), "active", "transports"),
     # arrows / inhibition glyphs
     (re.compile(r"(?P<a>[A-Za-z0-9Α-Ωα-ωµμ][A-Za-z0-9Α-Ωα-ωµμ°+\-/\. ]{1,40}?)\s*(?:→|⟶|-->|->)\s*(?P<b>[A-Za-z0-9Α-Ωα-ωµμ][A-Za-z0-9Α-Ωα-ωµμ°+\-/\. ]{1,40})"), "arrow", "activates"),
     (re.compile(r"(?P<a>[A-Za-z0-9Α-Ωα-ωµμ][A-Za-z0-9Α-Ωα-ωµμ°+\-/\. ]{1,40}?)\s*(?:—\||-\||⊣|⟞)\s*(?P<b>[A-Za-z0-9Α-Ωα-ωµμ][A-Za-z0-9Α-Ωα-ωµμ°+\-/\. ]{1,40})"), "inhibit_glyph", "inhibits"),
@@ -234,11 +257,49 @@ ZH_PATTERNS = [
     (re.compile(rf"(?P<a>{PHRASE_CJK})(?:导致|引起|引发)(?:了)?(?P<b>{PHRASE_CJK})"), "zh", "causes"),
 ]
 
+_REL_VERB_RE = re.compile(
+    r"\b(?:activates?|inhibits?|promotes?|promoted|induces?|induced|upregulates?|"
+    r"downregulates?|suppresses?|repressed|represses|stimulates?|enhances?|increases?|"
+    r"decreases?|reduces?|blocks?|binds?|interacts?|targets?|requires?|contains?|"
+    r"includes?|transports?|translocates?|converts?|metabolizes?|phosphorylates?|"
+    r"localizes?)\b", re.I)
+
+
+def clause_variants(text: str) -> list[str]:
+    """Split 'S V1 O1 and V2 O2' into the original plus 'S V2 O2' variants."""
+    out = [text]
+    m = _REL_VERB_RE.search(text)
+    if not m:
+        return out
+    subj = text[: m.start()].strip(" ,;:")
+    tail = text[m.start():]
+    chunks = re.split(
+        r"[,;]?\s+and\s+(?=(?:also\s+|subsequently\s+|then\s+)?"
+        r"(?:activates?|inhibits?|promotes?|induces?|upregulates?|downregulates?|"
+        r"suppresses?|represses?|stimulates?|enhances?|increases?|decreases?|"
+        r"reduces?|blocks?|binds?|interacts?|targets?|requires?|contains?|"
+        r"includes?|transports?|translocates?|converts?|metabolizes?|phosphorylates?)\b)",
+        tail, flags=re.I)
+    if len(chunks) > 1:
+        for ch in chunks[1:]:
+            piece = (subj + " " + ch).strip()
+            if piece and piece != text:
+                out.append(norm_text(piece))
+    return out
+
+
 COMPARTMENT_EN = re.compile(
     r"\b(?:in|within|into|at|to)\s+the\s+(nucleus|nucleolus|cytoplasm|cytosol|mitochondria|"
     r"mitochondrial matrix|plasma membrane|cell membrane|endoplasmic reticulum|golgi|"
     r"lysosome|endosome|extracellular space|secretory vesicles?)\b", re.I)
 COMPARTMENT_ZH = re.compile(r"在(细胞核|核内|细胞质|细胞膜|线粒体|内质网|高尔基体|溶酶体|细胞外)(?:中|内)?")
+
+LOC_EN = re.compile(
+    r"\b(?:localizes?|translocates?|is\s+localized|are\s+localized|accumulates?|"
+    r"is\s+transported|are\s+transported)\s+(?:to|into|in)\s+(?:the\s+)?"
+    r"(nucleus|nucleolus|cytoplasm|cytosol|mitochondria|plasma membrane|"
+    r"cell membrane|endoplasmic reticulum|golgi|lysosome|endosome|"
+    r"extracellular space)\b", re.I)
 
 
 def _is_clause(p: str) -> bool:
@@ -248,31 +309,44 @@ def _is_clause(p: str) -> bool:
 def extract_from_span(span: dict, book: CandidateBook):
     text = span["text"]
     matched_any = False
-    for rx, mode, rtype in PATTERNS:
-        for m in rx.finditer(text):
-            a = clean_phrase(m.group("a"))
-            b = clean_phrase(m.group("b"))
-            if not a or not b:
-                continue
-            if _is_clause(a) or _is_clause(b):
-                continue
-            # avoid a phrase that swallowed the other side
-            if norm_key(a) in norm_key(b) or norm_key(b) in norm_key(a):
-                continue
-            book.add_entity(a, span)
-            book.add_entity(b, span)
-            book.add_relation(a, b, rtype, span, m.group(0), mode)
-            matched_any = True
-    for rx, mode, rtype in ZH_PATTERNS:
-        for m in rx.finditer(text):
-            a = clean_phrase(m.group("a"))
-            b = clean_phrase(m.group("b"))
-            if not a or not b or _is_clause(a) or _is_clause(b):
-                continue
-            book.add_entity(a, span)
-            book.add_entity(b, span)
-            book.add_relation(a, b, rtype, span, m.group(0), mode)
-            matched_any = True
+    NEG = re.compile(r"\b(?:not|no|cannot|can't|fail(?:s|ed)?\s+to|unable\s+to|does\s+not|"
+                     r"did\s+not|without)\b", re.I)
+    NEG_ZH = re.compile(r"(?:不|未|无法|未能|不能)(?:再)?(?:促进|激活|抑制|下调|上调|结合|转运|调控|诱导)")
+    for tv in clause_variants(text):
+        for rx, mode, rtype in PATTERNS:
+            for m in rx.finditer(tv):
+                if NEG.search(m.group(0)) or NEG_ZH.search(m.group(0)):
+                    continue
+                a = clean_phrase(m.group("a"))
+                b = clean_phrase(m.group("b"))
+                if not a or not b:
+                    continue
+                if _is_clause(a) or _is_clause(b):
+                    continue
+                # avoid a phrase that swallowed the other side
+                if norm_key(a) in norm_key(b) or norm_key(b) in norm_key(a):
+                    continue
+                if rtype == "transports" and b.strip().lower() in {
+                        "nucleus", "nucleolus", "cytoplasm", "cytosol", "mitochondria",
+                        "plasma membrane", "cell membrane", "endoplasmic reticulum",
+                        "golgi", "lysosome", "endosome", "extracellular space",
+                        "secretory vesicles", "membrane"}:
+                    # localization is represented by a compartment group instead
+                    continue
+                book.add_entity(a, span)
+                book.add_entity(b, span)
+                book.add_relation(a, b, rtype, span, text[:600], mode)
+                matched_any = True
+        for rx, mode, rtype in ZH_PATTERNS:
+            for m in rx.finditer(tv):
+                a = clean_phrase(m.group("a"))
+                b = clean_phrase(m.group("b"))
+                if not a or not b or _is_clause(a) or _is_clause(b):
+                    continue
+                book.add_entity(a, span)
+                book.add_entity(b, span)
+                book.add_relation(a, b, rtype, span, text[:600], mode)
+                matched_any = True
     return matched_any
 
 
@@ -311,6 +385,12 @@ def extract_compartments(materials: dict, entities: list[dict]) -> dict:
             if e:
                 members.setdefault(e["id"], {})[comp] = {
                     "span": span["id"], "quote": t[:400], "label": comp}
+        for m in LOC_EN.finditer(t):
+            comp = m.group(1).strip()
+            e = best_entity(t[: m.start()])
+            if e:
+                members.setdefault(e["id"], {})[comp.title()] = {
+                    "span": span["id"], "quote": t[:400], "label": comp.title()}
     return {"members": {k: v for k, v in members.items()}}
 
 
@@ -561,6 +641,21 @@ def _refine_entities(entities, relations):
                 e["type"] = guess_type(base)
                 by_key[norm_key(base)] = e
                 label = base
+        if target is None:
+            m = re.match(r"^(?:the\s+)?(?:expression|transcription|translation|activity|"
+                         r"levels?|phosphorylation|protein\s+levels?|mrna\s+levels?)\s+of\s+(.+)$",
+                         label, re.I)
+            if m:
+                be = by_key.get(norm_key(m.group(1).strip()))
+                if be is not None and be is not e:
+                    target = be
+            if target is None:
+                m = re.match(r"^(.+?)\s+(?:expression|transcription|activity|levels?|"
+                             r"phosphorylation|protein|mrna)$", label, re.I)
+                if m:
+                    be = by_key.get(norm_key(m.group(1).strip()))
+                    if be is not None and be is not e:
+                        target = be
         if target is None:
             low = label.lower()
             for suffix in PROCESS_TAILS:
